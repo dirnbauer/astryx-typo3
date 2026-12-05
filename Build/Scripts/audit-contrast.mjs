@@ -73,6 +73,13 @@ function pairs(scheme) {
     // --color-text-primary and vanish into the band.
     ['text on an accent band', '--color-on-accent', '--color-accent', 4.5],
     ['popover text', '--color-text-primary', '--color-background-popover', 4.5],
+    // The language label in a code block header (06-data.css) is the syntax
+    // comment colour on the block's own background, and on the card or surface
+    // a `section` block sits on without one. The QA crawl of 2026-12-05 found
+    // it at 3.4:1 in chocolate and matcha, because no pair here covered it.
+    ['code block label', '--color-syntax-comment', '--color-syntax-background', 4.5],
+    ['code block label on card', '--color-syntax-comment', '--color-background-card', 4.5],
+    ['code block label on surface', '--color-syntax-comment', '--color-background-surface', 4.5],
 
     // Every pair below is one a stylesheet actually declares. The toast paints
     // --color-background-surface on the inverted surface (08-overlay.css), and

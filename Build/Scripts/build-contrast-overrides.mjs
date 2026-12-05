@@ -57,6 +57,10 @@ const CORRECT = [
   {token: '--color-text-purple', on: ['--color-background-purple']},
   {token: '--color-text-pink', on: ['--color-background-pink']},
 
+  // The language label in a code block header: on the block's own syntax
+  // background, or on the card or surface a `section` block sits on.
+  {token: '--color-syntax-comment', on: ['--color-syntax-background', '--color-background-card', '--color-background-surface']},
+
   // The error toast.
   {token: '--color-on-error', on: ['--color-background-error-inverted']},
 

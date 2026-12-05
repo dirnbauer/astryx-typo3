@@ -36,6 +36,7 @@
   --color-text-yellow: light-dark(#8d6500, #ffd960);
   --color-text-green: light-dark(#537000, #a8d43a);
   --color-text-orange: light-dark(#935816, #e0a04a);
+  --color-syntax-comment: light-dark(#815f3e, #B88859);
   --color-on-error: light-dark(#FFFFFF, #fbfbfb);
   --g-ink-success: light-dark(#527000, #96bf2a);
   --g-ink-warning: light-dark(#855f00, #ffc940);
@@ -49,6 +50,7 @@
   --color-text-green: light-dark(#366b00, #80d43a);
   --color-text-orange: light-dark(#885214, #e0a04a);
   --color-text-pink: light-dark(#9b3857, #f08aaa);
+  --color-syntax-comment: light-dark(#65713f, #808c5a);
   --color-on-error: light-dark(#ffffff, #fbfbfa);
   --g-ink-success: light-dark(#3e7a00, #79c43b);
   --g-ink-warning: light-dark(#836800, #f6d066);
@@ -135,6 +137,7 @@
 
 [data-astryx-theme="frost"] {
   --color-text-secondary: light-dark(#4C566A, #9ab3b5);
+  --color-syntax-comment: light-dark(#6a6a6a, #aeaeae);
   --color-on-error: light-dark(#ffffff, #fafafa);
 }
 
@@ -145,11 +148,13 @@
 
 [data-astryx-theme="solar"] {
   --color-text-secondary: light-dark(#586E75, #c6cbc2);
+  --color-syntax-comment: light-dark(#6a6a6a, #a8a8a8);
   --color-on-error: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="retro"] {
   --color-text-secondary: light-dark(#665C54, #d2cab7);
+  --color-syntax-comment: light-dark(#6a6a6a, #a2a2a2);
   --color-on-error: light-dark(#ffffff, #fafafa);
   --g-ink-success: light-dark(#00490b, #a6d7a5);
 }
