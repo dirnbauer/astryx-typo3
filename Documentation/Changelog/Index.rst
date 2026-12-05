@@ -9,6 +9,21 @@ Changelog
 The full, per-release list is :file:`CHANGELOG.md` in the repository root, in
 Keep a Changelog form. This page carries what an integrator has to act on.
 
+..  _changelog-2-7-1:
+
+2.7.1
+=====
+
+*   **Reseed the site** with ``astryx-typo3:site:seed --content`` (and
+    translate it again if you keep a German translation): the in-page
+    navigation demos now link to sections of their page, the hero-code demo
+    shows install lines that resolve, and the links to Meta's repository
+    point to ``github.com/meta/astryx``. Fixtures may name an element of the
+    same page as ``{{element:<CType>}}``; the seeder writes ``#c<uid>``.
+*   Pagination dots and small segmented controls keep a 24 × 24 px target,
+    and the code block label holds 4.5:1 in every theme. A site that builds
+    the theme CSS itself rebuilds it.
+
 ..  _changelog-2-1-1:
 
 2.1.1

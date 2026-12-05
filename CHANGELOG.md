@@ -2,6 +2,15 @@
 
 All notable changes to `webconsulting/astryx-typo3` are documented here.
 
+## [2.7.1] — 2026-12-05
+
+- Pagination dots keep a 24 × 24 px target. A site's unlayered `* { box-sizing: border-box }` reset beat the layered `content-box`, and a dot left inline inside its `<li>` ignored its size, so the hero slideshow's dots were 16 px (axe `target-size`). The dot is a 24 px block with the mark drawn by its padding; the small dot uses the same target. The `ul` of PaginationDots drops its list markers: the six small discs visitors saw on the hero slideshow were those markers, not the dots. One-letter segments of a small segmented control (the directory letter bar) are at least 24 px wide.
+- The language label of a code block header holds 4.5:1. It is `--color-syntax-comment`, which no audited pair covered: 3.1:1 in chocolate, 3.8:1 in matcha (axe `color-contrast`). `audit-contrast.mjs` checks it on the syntax background, the card and the surface, and `build-contrast-overrides.mjs` corrects it in chocolate, matcha, frost, solar and retro.
+- Links to Meta's repository point to `github.com/meta/astryx`; `facebook/astryx` redirects there. That includes the demo fixtures, the closing call to action, the theme overview, the build scripts and the source notes.
+- The in-page navigation demos (anchor bar, outline rail, jump list) link to the sections of their own page. Their fixtures linked `#one` … `#seven`, which no element carried; they now name sibling elements as `{{element:<CType>}}`, which `astryx-typo3:site:seed --content` resolves to `#c<uid>` (the main landmark if the page lacks the element). A functional test checks every seeded in-page link.
+- The hero-code demo and the install instructions register the three GitHub repositories before `composer require webconsulting/astryx-typo3:^2.7`; the bare line ("One install line is all this band needs") does not resolve, as nothing of it is on Packagist. The schema script is named by its path in a Composer project, `vendor/webconsulting/astryx-typo3/Build/Scripts/apply-schema.php`.
+- `LICENSE` with the text of the GPL version 2.
+
 ## [2.7.0] — 2026-11-21
 
 - Requires `praetorius/vite-asset-collector` `^2.0.1` (was `^1.18.4 || ^2.0.1`). A plain `<vite:asset entry="…"/>` changes the page head under 2.x: the theme CSS is added with priority, in front of the stylesheets a site adds through `page.includeCSS`, and every woff2 file it references is preloaded (48 font files on every page). The page layout and the element preview now add `Main.entry.css` with `<vite:asset.css priority="{false}"/>` and `<vite:asset.font preload="{false}"/>`, so the cascade and font loading stay exactly as they were with 1.x. These child ViewHelpers do not exist in 1.x, hence 2.x only.
