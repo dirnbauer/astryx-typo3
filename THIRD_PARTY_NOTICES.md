@@ -9,10 +9,27 @@ licence. Each notice travels with the package.
 | [Astryx design tokens and component inventory](#astryx) | [meta/astryx](https://github.com/meta/astryx) | v0.7.4 `704757f` | MIT | `Build/astryx/`, and the CSS built from it in `Resources/Private/Css/astryx/`, `Resources/Public/Css/` |
 | [Webfonts](#fonts) (ten families) | Fontsource packages, see below | 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/` |
 
-The demo images in `Resources/Public/Images/` are not third-party material: they were
-generated for this package from the prompts in `Build/Data/image-manifest.json`
-(`Build/Scripts/generate-images.mjs`, OpenAI GPT Image and Google Gemini image models) or
-drawn by hand, and every business, person and logo in them is invented.
+## Generated material
+
+The demo images in `Resources/Public/Images/` were made for this package and are not
+third-party works. Every business, person and logo in them is invented. Whether they are
+protected by copyright at all depends on the law where they are used.
+
+| Files | What | Service | Date added |
+|---|---|---|---|
+| `scene/` (26), `portrait/` (16), `gallery/` (12), `pair/` (4), `signature/` (1), the PNG logos in `logo/` (12) | demo photography, portraits, before/after pair, signature, wordmarks | OpenAI `gpt-image-2`, prompts in `Build/Data/image-manifest.json` and `Build/Data/image-prompts.json` (`Build/Scripts/generate-images.mjs`; the script can also call Gemini, but the manifest assigns every pool to OpenAI) | 2026-07-26 to 2026-09-25 |
+| the four SVG logos in `logo/` (`lib-logo-*.svg`) | wordmarks of invented brands and of webconsulting | drawn as SVG, no image model | 2026-09-23 to 2026-09-25 |
+
+### Terms of the service, as published
+
+- **OpenAI** (API), [OpenAI Services Agreement](https://openai.com/policies/services-agreement/),
+  updated 1 December 2025, effective 1 January 2026, read 2026-12-05, section 4.1: "As between
+  Customer and OpenAI, to the extent permitted by applicable law, Customer: (a) retains all
+  ownership rights in Input; and (b) owns all Output. OpenAI hereby assigns to Customer all
+  OpenAI's right, title, and interest, if any, in and to Output." The
+  [Service Terms](https://openai.com/policies/service-terms/) and the
+  [Usage Policies](https://openai.com/policies/usage-policies/) (effective 20 November 2026)
+  require no label for generated images.
 
 ## Compatibility with GPL-2.0-or-later
 
