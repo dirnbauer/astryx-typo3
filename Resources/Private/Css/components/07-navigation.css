@@ -524,6 +524,9 @@
 
 .astryx-segmented-control-item[data-size="sm"] {
   block-size: calc(var(--size-element-sm) - var(--spacing-1));
+  /* A one-letter segment (the letter bar of a directory) is narrower than
+     24px with this padding; WCAG 2.2 target size wants 24 × 24. */
+  min-inline-size: 1.5rem;
   padding-inline: var(--spacing-2);
   font-size: var(--text-supporting-size);
 }
@@ -814,22 +817,33 @@ a.astryx-pagination-item:focus-visible {
 .astryx-pagination-dots {
   display: flex;
   align-items: center;
+  /* PaginationDots is a <ul>: without this its disc markers were the dots a
+     visitor saw, beside the real ones. */
+  margin: 0;
+  padding: 0;
+  list-style: none;
   /* Each dot's padding is its spacing (below), so a gap would only push the
      row apart twice. */
   gap: 0;
 }
 
 /* The mark stays small and the padding does the growing: a dot drawn at 8px
-   is an 8px tap target, and WCAG 2.2 wants 24. Content-box sizing keeps the
-   declared size on the mark, and clipping the background to the content box
-   keeps the paint on it. The resting mark is the secondary text colour
-   thinned, which reads on every surface (the neutral fill it used before all
-   but vanished on white), and follows a dark overlay because the overlay
-   redefines the text tokens. */
+   is an 8px tap target, and WCAG 2.2 wants 24. The box is 24px and the
+   padding takes the rest, with the background clipped to the content box so
+   the paint stays on the mark. The size is given in border-box terms because
+   a site's unlayered `* { box-sizing: border-box }` reset beats a layered
+   content-box here: the box then shrank to its 16px of padding, and an <a>
+   left inline inside its <li> ignored its size altogether (axe target-size
+   on the hero slideshow, QA crawl 2026-12-05). The resting mark is the
+   secondary text colour thinned, which reads on every surface (the neutral
+   fill it used before all but vanished on white), and follows a dark overlay
+   because the overlay redefines the text tokens. */
 .astryx-pagination-dot {
-  box-sizing: content-box;
-  inline-size: var(--spacing-2);
-  block-size: var(--spacing-2);
+  display: block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   padding: calc((1.5rem - var(--spacing-2)) / 2);
   border-width: 0;
   border-style: none;
@@ -842,12 +856,9 @@ a.astryx-pagination-item:focus-visible {
   transition-timing-function: var(--ease-standard);
 }
 
+/* The small dot draws a 6px mark in the same 24px target. */
 .astryx-pagination-dot[data-size="sm"] {
-  inline-size: var(--spacing-1-5);
-  block-size: var(--spacing-1-5);
-  /* 6px plus the 8px step on each side: 22px, the nearest the spacing scale
-     comes to 24 for the small dot. */
-  padding: var(--spacing-2);
+  padding: calc((1.5rem - var(--spacing-1-5)) / 2);
 }
 
 .astryx-pagination-dot:focus-visible {
