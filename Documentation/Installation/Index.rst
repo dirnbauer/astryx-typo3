@@ -30,9 +30,15 @@ without it.
 Installing
 ==========
 
+Astryx for TYPO3 and the packages it builds on are not on Packagist, and
+Composer does not inherit repositories from dependencies, so register all three:
+
 ..  code-block:: bash
 
-    composer require webconsulting/astryx-typo3
+    composer config repositories.astryx-typo3 vcs https://github.com/dirnbauer/astryx-typo3.git
+    composer config repositories.desiderio vcs https://github.com/dirnbauer/desiderio.git
+    composer config repositories.visual-editor-enhancements vcs https://github.com/dirnbauer/typo3-visual-editor-enhancements.git
+    composer require webconsulting/astryx-typo3:^2.7
 
 ..  _installation-schema:
 
@@ -45,7 +51,7 @@ its own migrator for exactly that:
 
 ..  code-block:: bash
 
-    ddev exec php packages/astryx_typo3/Build/Scripts/apply-schema.php --apply
+    ddev exec php vendor/webconsulting/astryx-typo3/Build/Scripts/apply-schema.php --apply
 
 Run it without `--apply` first: it prints the statements it would execute.
 `tt_content` is structurally full in a lab that carries more than one theme, so

@@ -1,6 +1,6 @@
 # Astryx for TYPO3
 
-Meta's [Astryx](https://github.com/facebook/astryx) design system, server-rendered
+Meta's [Astryx](https://github.com/meta/astryx) design system, server-rendered
 for TYPO3 14.
 
 Astryx ships as React components styled with StyleX. This extension ships the
@@ -41,9 +41,15 @@ seeding services. This extension supplies all of its own design.
 
 ## Install
 
+Astryx for TYPO3 and the packages it builds on are not on Packagist, and
+Composer does not inherit repositories from dependencies, so register all three:
+
 ```bash
-composer require webconsulting/astryx-typo3
-ddev exec php packages/astryx_typo3/Build/Scripts/apply-schema.php --apply
+composer config repositories.astryx-typo3 vcs https://github.com/dirnbauer/astryx-typo3.git
+composer config repositories.desiderio vcs https://github.com/dirnbauer/desiderio.git
+composer config repositories.visual-editor-enhancements vcs https://github.com/dirnbauer/typo3-visual-editor-enhancements.git
+composer require webconsulting/astryx-typo3:^2.7
+ddev exec php vendor/webconsulting/astryx-typo3/Build/Scripts/apply-schema.php --apply
 ```
 
 The migrator is not optional: `extension:setup` reports success and applies
