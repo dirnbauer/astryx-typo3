@@ -55,6 +55,9 @@ final class SeedAstryxSiteCommand extends Command
     /** fileadmin subfolder the chapter pages' demo images land in. */
     private const FAL_FOLDER = 'astryx-typo3-site';
 
+    /** Shared collection table of every navigation element's items. */
+    private const NAV_ITEM_TABLE = 'astryx_typo3_nav_item';
+
     private ?DesiderioContentCleaner $contentCleaner = null;
 
     /** @var list<string>|null */
@@ -382,6 +385,7 @@ final class SeedAstryxSiteCommand extends Command
                 $seeder->insert($pageUid, $now, $contentData);
                 $seeded++;
             }
+            $this->resolveElementAnchors($pageUid);
 
             $io->writeln(sprintf('  %-28s %d elements', $chapter['title'], count($elements)));
         }
@@ -1003,6 +1007,47 @@ final class SeedAstryxSiteCommand extends Command
         }
 
         return $fixture;
+    }
+
+    /**
+     * Turn {{element:<CType>}} in the links of navigation items on a page into
+     * an anchor to that element's section (`#c<uid>`, the id every element
+     * renders), once the page holds its elements.
+     *
+     * The in-page navigation demos (anchor bar, outline rail, jump list) used
+     * to link #one … #seven, which no element on the page carried. A CType the
+     * page does not hold falls back to the main landmark, so a demo link never
+     * points at nothing. German records copy the link and render the default
+     * language's uid as their id, so the same anchor works in both languages.
+     */
+    private function resolveElementAnchors(int $pageUid): void
+    {
+        $connection = $this->connectionPool->getConnectionForTable(self::NAV_ITEM_TABLE);
+        $links = $connection->fetchAllAssociative(
+            'SELECT uid, link FROM ' . self::NAV_ITEM_TABLE . ' WHERE pid = ? AND deleted = 0 AND link LIKE ?',
+            [$pageUid, '%{{element:%'],
+        );
+        if ($links === []) {
+            return;
+        }
+
+        $elements = [];
+        $rows = $this->connectionPool->getConnectionForTable('tt_content')->fetchAllAssociative(
+            'SELECT uid, CType FROM tt_content WHERE pid = ? AND deleted = 0 AND sys_language_uid = 0 ORDER BY sorting, uid',
+            [$pageUid],
+        );
+        foreach ($rows as $row) {
+            $elements[(string)$row['CType']] ??= (int)$row['uid'];
+        }
+
+        foreach ($links as $link) {
+            $resolved = (string)preg_replace_callback(
+                '/\{\{element:([a-z0-9_]+)\}\}/',
+                static fn(array $match): string => isset($elements[$match[1]]) ? '#c' . $elements[$match[1]] : '#main-content',
+                (string)$link['link'],
+            );
+            $connection->update(self::NAV_ITEM_TABLE, ['link' => $resolved], ['uid' => (int)$link['uid']]);
+        }
     }
 
     /**

@@ -87,6 +87,30 @@ final class SeedAstryxSiteCommandTest extends FunctionalTestCase
         $this->assertGermanPageLayouts();
     }
 
+    #[Test]
+    public function inPageNavigationLinksPointAtSectionsOfTheirPage(): void
+    {
+        self::assertSame(Command::SUCCESS, $this->seed());
+
+        $items = $this->getConnectionPool()->getConnectionForTable('astryx_typo3_nav_item')->fetchAllAssociative(
+            'SELECT pid, link FROM astryx_typo3_nav_item WHERE deleted = 0 AND link LIKE ?',
+            ['#%'],
+        );
+        self::assertNotSame([], $items, 'the anchor bar, outline rail and jump list are seeded');
+
+        $content = $this->getConnectionPool()->getConnectionForTable('tt_content');
+        foreach ($items as $item) {
+            $link = (string)$item['link'];
+            self::assertStringNotContainsString('{{', $link, 'no placeholder is left in a link');
+            self::assertMatchesRegularExpression('/^#c\d+$/', $link, 'an in-page link names an element section, not a made-up fragment');
+            $target = $content->fetchOne(
+                'SELECT COUNT(*) FROM tt_content WHERE uid = ? AND pid = ? AND deleted = 0',
+                [(int)substr($link, 2), (int)$item['pid']],
+            );
+            self::assertSame(1, (int)$target, $link . ' is an element on the same page');
+        }
+    }
+
     private function assertGermanPageLayouts(): void
     {
         // The second assertion must read the repaired records, not the
