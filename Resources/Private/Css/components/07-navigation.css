@@ -851,7 +851,7 @@ a.astryx-pagination-item:focus-visible {
   background-clip: content-box;
   background-color: color-mix(in srgb, var(--color-text-secondary) 70%, transparent);
   cursor: pointer;
-  transition-property: background-color, transform;
+  transition-property: background-color, padding;
   transition-duration: var(--duration-fast);
   transition-timing-function: var(--ease-standard);
 }
@@ -867,12 +867,14 @@ a.astryx-pagination-item:focus-visible {
 }
 
 /* A dot has no room for a weight or a border, so the active one grows as well
-   as changing colour — size is the cue that survives a flat palette. */
+   as changing colour — size is the cue that survives a flat palette. It grows
+   by drawing a 12px mark inside its own 24px box: a transform scaled the box
+   too, which covered a third of the next dot's target (axe target-size). */
 .astryx-pagination-dot[data-selected="selected"],
 .astryx-pagination-dot[aria-current='page'],
 .astryx-pagination-dot[aria-current='true'] {
   background-color: var(--_indicator-active, var(--color-accent));
-  transform: scale(1.5);
+  padding: calc((1.5rem - var(--spacing-3)) / 2);
 }
 
 .astryx-pagination-dot[disabled],
