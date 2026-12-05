@@ -117,13 +117,11 @@ and the design review.
 
 ## Licence
 
-GPL-2.0-or-later, like TYPO3.
+[GNU General Public License, version 2 or later](LICENSE) (SPDX: `GPL-2.0-or-later`).
 
-Astryx is MIT, © Meta Platforms, Inc. This extension vendors its design tokens
-and component inventory from official release `v0.7.4`; no React or StyleX
-runtime is redistributed. The notice is in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The bundled fonts are licensed
-under the SIL Open Font License.
+Copyright (C) 2026 webconsulting GmbH
+
+Third-party material in this package keeps its own licence; each item, its source and its licence text are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Astryx 0.7 component checks
 
