@@ -43,7 +43,7 @@ const EXT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../
 const OUT_DIR = path.join(EXT_ROOT, 'Build/astryx');
 const WORK_ROOT = path.join(EXT_ROOT, 'var/astryx');
 
-const REPO = 'facebook/astryx';
+const REPO = 'meta/astryx';
 const LICENSE = 'MIT — Copyright (c) 2026 Meta Platforms, Inc.';
 
 /**

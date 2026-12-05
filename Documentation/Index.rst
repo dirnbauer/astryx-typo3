@@ -31,7 +31,7 @@ Astryx for TYPO3
 
 ----
 
-Meta's `Astryx <https://github.com/facebook/astryx>`__ design system,
+Meta's `Astryx <https://github.com/meta/astryx>`__ design system,
 server-rendered for TYPO3 14. Astryx ships as React components styled with
 StyleX; this extension ships the same design system as Fluid components and
 plain CSS, so there is no JavaScript framework between an editor pressing save

@@ -29,7 +29,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const EXT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const REPO = 'facebook/astryx';
+const REPO = 'meta/astryx';
 const PACKAGE = '@astryxdesign/core';
 const NOTICES = path.join(EXT_ROOT, 'THIRD_PARTY_NOTICES.md');
 

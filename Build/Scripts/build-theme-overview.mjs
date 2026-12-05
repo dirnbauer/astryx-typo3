@@ -224,7 +224,7 @@ const html = `<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xm
             ${translate('configuration.site', 'Set the theme for a whole site with')} <code>astryx.theme.default</code>.
             ${translate('configuration.page', 'For one page and everything beneath it, use the Astryx theme field in the page properties.')}
             ${translate('configuration.tokens', 'The tokens come from')}
-            <a:atom.link href="https://github.com/facebook/astryx" rel="noreferrer noopener">${translate('configuration.upstream', "Meta's Astryx design system")}</a:atom.link>.
+            <a:atom.link href="https://github.com/meta/astryx" rel="noreferrer noopener">${translate('configuration.upstream', "Meta's Astryx design system")}</a:atom.link>.
             ${translate('configuration.rendering', 'This theme renders them server-side in Fluid, with no React and no build step between saving and seeing.')}
         </a:atom.text>
     </a:layout.container>

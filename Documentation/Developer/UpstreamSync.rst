@@ -51,7 +51,7 @@ theme rules. That is answerable without reading eleven commit messages:
 ..  code-block:: bash
     :caption: Does a main-only commit touch anything we render?
 
-    git clone --filter=blob:none https://github.com/facebook/astryx.git var/astryx-upstream
+    git clone --filter=blob:none https://github.com/meta/astryx.git var/astryx-upstream
     cd var/astryx-upstream
 
     # class names added or removed

@@ -441,7 +441,7 @@ final class AstryxSiteDefinitions
                     'cta_label' => 'Browse the catalogue',
                     'cta_link' => 't3://page?uid=__HUB__',
                     'secondary_label' => 'Astryx on GitHub',
-                    'secondary_link' => 'https://github.com/facebook/astryx',
+                    'secondary_link' => 'https://github.com/meta/astryx',
                     'note' => 'Astryx is MIT-licensed, © Meta Platforms, Inc. and affiliates. This extension is GPL-2.0-or-later, like TYPO3.',
                     'align' => 'center',
                     'tone' => 'accent',

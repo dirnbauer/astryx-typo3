@@ -2,7 +2,7 @@
 
 ## Astryx
 
-Source: https://github.com/facebook/astryx
+Source: https://github.com/meta/astryx
 
 Pinned release: `v0.7.4`
 
