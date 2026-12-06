@@ -10,7 +10,7 @@ The accessibility decisions in this extension are made inside the components,
 which is the only place they can be made once for 250 content elements. Each one
 is written down in the component's own `<f:comment>`, and the ones that can be
 checked arithmetically or mechanically are checked: the contrast audit measures
-1,500 colour pairs, and the design review runs axe against every page it opens.
+9,256 colour pairs (token pairs and the pairs each badge, button and toast rule declares), and the design review runs axe against every page it opens.
 
 This page collects the decisions and says why they were taken that way.
 
@@ -326,8 +326,11 @@ after the page has settled has to be said, not merely painted red.
 Contrast is measured, not eyeballed
 ===================================
 
-:file:`Build/Scripts/audit-contrast.mjs` checks 1,500 pairs — 25 themes in light
-and dark, thirty pairs each — against WCAG 2.2 AA: 4.5:1 for body text and 3:1
+:file:`Build/Scripts/audit-contrast.mjs` checks 9,256 pairs — 25 themes in light
+and dark, the hand-listed token pairs plus every rule of the three shipped
+stylesheets that paints a colour on a background of its own (badges, buttons,
+toasts, key caps; read by ``rulePairs()`` in :file:`Build/Scripts/lib/theme-tokens.mjs`)
+— against WCAG 2.2 AA: 4.5:1 for body text and 3:1
 for boundaries, focus rings and meaningful graphics. `npm run build` runs it
 last and exits non-zero on any failure, so a palette change cannot quietly
 regress the site. What it can and cannot answer is stated in the script's own

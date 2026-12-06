@@ -23,17 +23,20 @@
  *   node Build/Scripts/audit-contrast.mjs --all     also list the passes
  */
 
+import * as fs from 'node:fs';
+
 import {
-  THEMES, HUES,
+  THEMES, HUES, THEME_CSS, OVERRIDE_CSS,
   composite, contrast,
-  loadTokens,
+  loadTokens, makeExpressionResolver, rulePairs, pairsFor, cssRules, NESTED_THEME_BOUNDARY,
 } from './lib/theme-tokens.mjs';
 
 const showAll = process.argv.includes('--all');
 
 // The corrections are part of what ships, so the audit reads them too:
 // measuring the generated theme alone would report a state the site never has.
-const {resolve} = loadTokens({withOverrides: true});
+const {resolve, tokens} = loadTokens({withOverrides: true});
+const resolveExpr = makeExpressionResolver(tokens);
 
 // ------------------------------------------------------------- the pairs
 
@@ -88,7 +91,8 @@ function pairs(scheme) {
     // themes deliberately set equal to their own tint in several palettes and
     // which nothing renders as text.
     ['toast text', '--color-background-surface', '--color-background-inverted', 4.5],
-    ['toast error text', '--color-on-error', '--color-background-error-inverted', 4.5],
+    // The error toast (on-error on error-inverted) is measured as a rule pair
+    // below, with its rule-level correction.
     ['field success message', '--color-text-green', '--color-background-green', 4.5],
     ['field warning message', '--color-text-yellow', '--color-background-yellow', 4.5],
     ['field error message', '--color-text-red', '--color-background-red', 4.5],
@@ -149,6 +153,70 @@ for (const theme of THEMES) {
   }
 }
 
+// ------------------------------------------------- the rules' own pairs
+
+/*
+ * The hand-written list above names the token pairs; the stylesheets also
+ * declare pairs of their own, rule by rule: every badge, button, toast and key
+ * cap that paints a colour on a background of its own, including the per-theme
+ * rules Astryx compiles into astryx-theme.css. The list never covered those,
+ * and that is where the failures were: the error badge at 2.6:1 in nineteen
+ * dark themes, the destructive button, the info badge. They are read from the
+ * shipped CSS (lib/theme-tokens.mjs, rulePairs()), so a rule added upstream is
+ * measured without anyone adding it here. A rule-level correction in
+ * 07-contrast-overrides.css replaces the rule's colour for its theme.
+ */
+const ruleColour = new Map();
+for (const rule of cssRules(fs.readFileSync(OVERRIDE_CSS, 'utf8'))) {
+  if (!rule.decls.color) continue;
+  for (const selector of rule.selectors) {
+    const m = selector.match(/^\[data-astryx-theme="([a-z0-9-]+)"\]\s+([\s\S]+)$/);
+    if (m) ruleColour.set(`${m[1]}|${m[2].replace(NESTED_THEME_BOUNDARY, '').trim()}`, rule.decls.color);
+  }
+}
+const RULES = rulePairs();
+let ruleChecked = 0;
+for (const theme of THEMES) {
+  for (const scheme of ['light', 'dark']) {
+    const canvas = resolve(theme, '--color-background-body', scheme) ?? [255, 255, 255, 1];
+    for (const pair of pairsFor(theme, RULES)) {
+      const fgExpr = ruleColour.get(`${theme}|${pair.selector}`) ?? pair.fg;
+      const rawFg = resolveExpr(theme, fgExpr, scheme);
+      const rawBg = resolveExpr(theme, pair.bg, scheme);
+      if (!rawFg || !rawBg) continue;
+      const bg = composite(rawBg, canvas);
+      const fg = composite(rawFg, bg);
+      const ratio = contrast(fg, bg);
+      checked++;
+      ruleChecked++;
+      const record = {theme, scheme, role: `${pair.selector} (${pair.file})`, ratio: Math.round(ratio * 100) / 100, min: pair.min};
+      if (ratio + 0.005 < pair.min) findings.push(record);
+      else passes.push(record);
+    }
+  }
+}
+
+/*
+ * A theme's rules must stop at a nested theme, or the pairs measured here are
+ * not the pairs on screen: the theme overview nests every theme inside the
+ * site's, and without the boundary the site theme's badge rule painted
+ * neutral's fill under chocolate's label (4.27:1). build-astryx-theme.mjs adds
+ * the boundary; this fails when a rule comes out without it.
+ */
+const unbounded = [];
+for (const rule of cssRules(fs.readFileSync(THEME_CSS, 'utf8'))) {
+  for (const selector of rule.selectors) {
+    if (/^\[data-astryx-theme="[a-z0-9-]+"\]\s+\S/.test(selector) && !NESTED_THEME_BOUNDARY.test(selector)) {
+      unbounded.push(selector);
+    }
+  }
+}
+if (unbounded.length > 0) {
+  console.log(`${unbounded.length} theme rule(s) without the nested-theme boundary, e.g. ${unbounded[0]}`);
+  findings.push({theme: '-', scheme: '-', role: 'nested-theme boundary missing', ratio: 0, min: 0});
+}
+
+console.log(`Rule pairs read from the stylesheets: ${RULES.length} (${ruleChecked} measured across themes and schemes).`);
 console.log(`Checked ${checked} colour pairs across ${THEMES.length} themes × 2 schemes.\n`);
 
 if (showAll) {

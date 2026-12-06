@@ -21,12 +21,13 @@
  * Build/Scripts/audit-contrast.mjs.
  */
 
-[data-astryx-theme="neutral"] {
-  --color-on-error: light-dark(#ffffff, #fafafa);
+[data-astryx-theme="neutral"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="neutral"] [data-astryx-theme]:not([data-astryx-theme="neutral"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="butter"] {
   --color-text-accent: light-dark(#1e50e0, #fdee8c);
+  --color-icon-accent: light-dark(#1e50e0, #fdee8c);
   --color-on-error: light-dark(#ffece7, #fbfafa);
 }
 
@@ -37,27 +38,47 @@
   --color-text-green: light-dark(#537000, #a8d43a);
   --color-text-orange: light-dark(#935816, #e0a04a);
   --color-syntax-comment: light-dark(#815f3e, #B88859);
-  --color-on-error: light-dark(#FFFFFF, #fbfbfb);
+  --color-on-success: light-dark(#262626, #4a3520);
+  --color-icon-secondary: light-dark(#936d47, #c4a882);
   --g-ink-success: light-dark(#527000, #96bf2a);
   --g-ink-warning: light-dark(#855f00, #ffc940);
   --g-ink-error: light-dark(#cf0000, #ff5c5c);
 }
 
+[data-astryx-theme="chocolate"] .astryx-button[data-variant="destructive"]:where(:not([data-astryx-theme="chocolate"] [data-astryx-theme]:not([data-astryx-theme="chocolate"]) *)) {
+  color: light-dark(#141414, #3b2a1a);
+}
+
+[data-astryx-theme="chocolate"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="chocolate"] [data-astryx-theme]:not([data-astryx-theme="chocolate"]) *)) {
+  color: light-dark(#FFFFFF, #fbfbfb);
+}
+
 [data-astryx-theme="matcha"] {
-  --color-text-secondary: light-dark(#65713f, #a9b686);
+  --color-text-secondary: light-dark(#5f6b3c, #a9b686);
   --color-text-red: light-dark(#b10000, #ff7a7a);
   --color-text-yellow: light-dark(#7d6300, #ffe08b);
   --color-text-green: light-dark(#366b00, #80d43a);
   --color-text-orange: light-dark(#885214, #e0a04a);
   --color-text-pink: light-dark(#9b3857, #f08aaa);
   --color-syntax-comment: light-dark(#65713f, #808c5a);
-  --color-on-error: light-dark(#ffffff, #fbfbfa);
+  --color-on-success: light-dark(#212121, #3b441c);
+  --color-icon-secondary: light-dark(#65713f, #94a468);
   --g-ink-success: light-dark(#3e7a00, #79c43b);
   --g-ink-warning: light-dark(#836800, #f6d066);
   --g-ink-error: light-dark(#dc0000, #ff9292);
 }
 
+[data-astryx-theme="matcha"] .astryx-button[data-variant="destructive"]:where(:not([data-astryx-theme="matcha"] [data-astryx-theme]:not([data-astryx-theme="matcha"]) *)) {
+  color: light-dark(#141414, #2a3013);
+}
+
+[data-astryx-theme="matcha"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="matcha"] [data-astryx-theme]:not([data-astryx-theme="matcha"]) *)) {
+  color: light-dark(#ffffff, #fbfbfa);
+}
+
 [data-astryx-theme="stone"] {
+  --color-on-success: light-dark(#b0baaf, #4f564e);
+  --color-icon-secondary: light-dark(#6c6c70, #9d9ea5);
   --color-on-error: light-dark(#cfc5c3, #fef9f8);
 }
 
@@ -66,100 +87,159 @@
 }
 
 [data-astryx-theme="y2k"] {
-  --color-text-secondary: light-dark(#63594f, #a6acd6);
+  --color-text-secondary: light-dark(#5b5248, #a6acd6);
+  --color-icon-secondary: light-dark(#63594f, #a6acd6);
   --color-on-error: light-dark(#e1bfc8, #fcfafa);
   --g-ink-success: light-dark(#535f33, #c5e17a);
   --g-ink-warning: light-dark(#665a37, #fde08f);
   --g-ink-error: light-dark(#6e5454, #ffc3c3);
 }
 
-[data-astryx-theme="harbour"] {
-  --color-on-error: light-dark(#ffffff, #fafafa);
+[data-astryx-theme="harbour"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="harbour"] [data-astryx-theme]:not([data-astryx-theme="harbour"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="ember"] {
   --color-text-secondary: light-dark(#8A5637, #c7af9f);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-on-accent: light-dark(#FFFFFF, #5e230b);
+}
+
+[data-astryx-theme="ember"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="ember"] [data-astryx-theme]:not([data-astryx-theme="ember"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="linen"] {
   --color-text-secondary: light-dark(#6E6455, #a49c8f);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+}
+
+[data-astryx-theme="linen"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="linen"] [data-astryx-theme]:not([data-astryx-theme="linen"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="orchid"] {
   --color-text-secondary: light-dark(#6E5385, #ac9db8);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-on-accent: light-dark(#FFFFFF, #46295e);
+}
+
+[data-astryx-theme="orchid"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="orchid"] [data-astryx-theme]:not([data-astryx-theme="orchid"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="cobalt"] {
   --color-text-secondary: light-dark(#4763A0, #97a5bd);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-on-accent: light-dark(#FFFFFF, #113371);
+}
+
+[data-astryx-theme="cobalt"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="cobalt"] [data-astryx-theme]:not([data-astryx-theme="cobalt"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="moss"] {
   --color-text-secondary: light-dark(#4C6B57, #92a49a);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-on-accent: light-dark(#FFFFFF, #1f3c2b);
+}
+
+[data-astryx-theme="moss"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="moss"] [data-astryx-theme]:not([data-astryx-theme="moss"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="clay"] {
-  --color-text-secondary: light-dark(#96604B, #ccbab2);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-text-secondary: light-dark(#8f5b47, #ccbab2);
+  --color-on-accent: light-dark(#FFFFFF, #55291b);
+}
+
+[data-astryx-theme="clay"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="clay"] [data-astryx-theme]:not([data-astryx-theme="clay"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="plum"] {
   --color-text-secondary: light-dark(#764767, #a98ea0);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+}
+
+[data-astryx-theme="plum"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="plum"] [data-astryx-theme]:not([data-astryx-theme="plum"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="sand"] {
-  --color-text-secondary: light-dark(#876b3b, #c0b49a);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-text-secondary: light-dark(#806538, #c0b49a);
+  --color-on-accent: light-dark(#FFFFFF, #453212);
+  --color-icon-secondary: light-dark(#876b3b, #aa9976);
 }
 
-[data-astryx-theme="ink"] {
-  --color-on-error: light-dark(#ffffff, #fafafa);
+[data-astryx-theme="sand"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="sand"] [data-astryx-theme]:not([data-astryx-theme="sand"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
+}
+
+[data-astryx-theme="ink"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="ink"] [data-astryx-theme]:not([data-astryx-theme="ink"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="lagoon"] {
-  --color-text-secondary: light-dark(#3F7576, #99b4b3);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-text-secondary: light-dark(#3d7172, #99b4b3);
+  --color-on-accent: light-dark(#FFFFFF, #0b3c3c);
+}
+
+[data-astryx-theme="lagoon"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="lagoon"] [data-astryx-theme]:not([data-astryx-theme="lagoon"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="rose"] {
-  --color-text-secondary: light-dark(#9C5A6E, #c6adb4);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-text-secondary: light-dark(#935567, #c6adb4);
+  --color-on-accent: light-dark(#FFFFFF, #601f33);
 }
 
-[data-astryx-theme="graphite"] {
-  --color-on-error: light-dark(#ffffff, #fafafa);
+[data-astryx-theme="rose"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="rose"] [data-astryx-theme]:not([data-astryx-theme="rose"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
+}
+
+[data-astryx-theme="graphite"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="graphite"] [data-astryx-theme]:not([data-astryx-theme="graphite"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="frost"] {
   --color-text-secondary: light-dark(#4C566A, #9ab3b5);
   --color-syntax-comment: light-dark(#6a6a6a, #aeaeae);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+}
+
+[data-astryx-theme="frost"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="frost"] [data-astryx-theme]:not([data-astryx-theme="frost"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="latte"] {
   --color-text-secondary: light-dark(#5C5F77, #c2c7d7);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-on-accent: light-dark(#FFFFFF, #481a81);
+}
+
+[data-astryx-theme="latte"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="latte"] [data-astryx-theme]:not([data-astryx-theme="latte"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="solar"] {
   --color-text-secondary: light-dark(#586E75, #c6cbc2);
   --color-syntax-comment: light-dark(#6a6a6a, #a8a8a8);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-on-accent: light-dark(#FFFFFF, #043c43);
+}
+
+[data-astryx-theme="solar"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="solar"] [data-astryx-theme]:not([data-astryx-theme="solar"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }
 
 [data-astryx-theme="retro"] {
   --color-text-secondary: light-dark(#665C54, #d2cab7);
   --color-syntax-comment: light-dark(#6a6a6a, #a2a2a2);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-on-accent: light-dark(#FFFFFF, #612002);
   --g-ink-success: light-dark(#00490b, #a6d7a5);
 }
 
+[data-astryx-theme="retro"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="retro"] [data-astryx-theme]:not([data-astryx-theme="retro"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
+}
+
 [data-astryx-theme="midnight"] {
-  --color-text-secondary: light-dark(#565F89, #afb5ce);
-  --color-on-error: light-dark(#ffffff, #fafafa);
+  --color-text-secondary: light-dark(#545d86, #afb5ce);
+  --color-on-accent: light-dark(#FFFFFF, #21355a);
+}
+
+[data-astryx-theme="midnight"] .astryx-toast[data-status="error"]:where(:not([data-astryx-theme="midnight"] [data-astryx-theme]:not([data-astryx-theme="midnight"]) *)) {
+  color: light-dark(#ffffff, #fafafa);
 }

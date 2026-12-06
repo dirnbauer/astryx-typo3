@@ -76,10 +76,35 @@ function scopeRule(rule, theme) {
   const attr = `[data-astryx-theme="${theme}"]`;
   return rule.replace(/^(\s*)([^{]+)\{/, (_match, space, selector) => {
     const scoped = splitSelectorList(selector)
-      .map(part => (part === ':scope' ? attr : `${attr} ${part}`))
+      .map(part => (part === ':scope' ? attr : `${attr} ${bounded(part, attr)}`))
       .join(',\n' + space);
     return `${space}${scoped} {`;
   });
+}
+
+/**
+ * Stop a theme's descendant rule at a nested theme.
+ *
+ * The theme overview nests every theme inside the site's theme (a card per
+ * theme, each with its own data-astryx-theme). A plain descendant selector of
+ * the site theme also matches inside those cards, and where the nested theme
+ * has no rule of its own for that component, the site theme's rule wins: the
+ * chocolate and matcha cards showed neutral's success badge fill with their own
+ * label colour, 4.27:1 in dark mode, a pair neither theme ever puts on screen.
+ *
+ * The boundary keeps the element out of the rule when a different theme sits
+ * between it and the theme's root. It is wrapped in :where(), so the rule's
+ * specificity is exactly what it was. A pseudo-element stays last, as CSS
+ * requires. Limit: in a theme nested inside a different theme nested inside
+ * the first one again, the innermost region loses the outer theme's rules; no
+ * page nests that deep.
+ */
+function bounded(part, attr) {
+  const boundary = `:where(:not(${attr} [data-astryx-theme]:not(${attr}) *))`;
+  const pseudo = part.search(/::[a-z-]+(\([^)]*\))?\s*$/i);
+  return pseudo === -1
+    ? `${part}${boundary}`
+    : `${part.slice(0, pseudo)}${boundary}${part.slice(pseudo)}`;
 }
 
 function buildTokenBlock(defaults) {

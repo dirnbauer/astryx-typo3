@@ -368,12 +368,12 @@ final class AstryxSiteDefinitions
                     'tone' => 'surface',
                     'align' => 'center',
                     'width' => 'lg',
-                    'note' => 'Counted from the repository: 250 element folders, 25 themes and 1,600 colour pairs checked by the contrast audit.',
+                    'note' => 'Counted from the repository: 250 element folders, 25 themes and 9,256 colour pairs checked by the contrast audit.',
                     'metrics' => [
                         ['value' => '250', 'unit' => 'elements', 'title' => 'In ten editor groups', 'text' => 'Hero, features, content, pricing, social proof, team, data, conversion, navigation and footer.'],
                         ['value' => '25', 'unit' => 'themes', 'title' => 'Per site or per page', 'text' => 'A new theme changes the look and never touches the content.'],
                         ['value' => '0', 'unit' => 'frameworks', 'title' => 'No React, no build step', 'text' => 'Fluid templates and plain CSS. Almost every element works without JavaScript.'],
-                        ['value' => '1,600', 'unit' => 'colour pairs', 'title' => 'Checked against WCAG 2.2 AA', 'text' => 'The build checks every text and background pair in all 25 themes, in light and dark mode.'],
+                        ['value' => '9,256', 'unit' => 'colour pairs', 'title' => 'Checked against WCAG 2.2 AA', 'text' => 'The build checks every text and background pair in all 25 themes, in light and dark mode, including each badge, button and toast.'],
                     ],
                 ],
             ],
@@ -392,7 +392,7 @@ final class AstryxSiteDefinitions
                         ['link' => 'https://github.com/meta/astryx', 'title' => 'Original tokens, not a copy', 'text' => 'Colours, spacing, radii and type come from the Astryx compiler. The upstream commit is recorded in the repository.'],
                         ['link' => 't3://page?uid=__THEMES__', 'title' => 'One switch for the whole site', 'text' => 'Elements use only tokens, and an audit stops the build on any fixed colour. So one theme change reaches all 250 elements.'],
                         ['link' => 't3://page?uid=__THEMES__', 'title' => 'Light and dark from one palette', 'text' => 'Every colour is a light and dark pair. Colour scheme and theme switch independently.'],
-                        ['link' => 't3://page?uid=__THEMES__', 'title' => 'Measured accessibility', 'text' => 'The build checks 1,600 colour pairs across 25 themes against WCAG 2.2 AA. It stops if one pair fails.'],
+                        ['link' => 't3://page?uid=__THEMES__', 'title' => 'Measured accessibility', 'text' => 'The build checks 9,256 colour pairs across 25 themes against WCAG 2.2 AA. It stops if one pair fails.'],
                         ['link' => 't3://page?uid=__HUB__', 'title' => 'Editors keep the page module', 'text' => 'Every element has a backend preview, keyword search and a live preview in the element picker.'],
                         ['link' => 't3://page?uid=__HUB__', 'title' => 'No third-party requests', 'text' => 'Fonts are served from your own domain. Your visitors\' browsers contact no one else.'],
                     ],
@@ -428,7 +428,7 @@ final class AstryxSiteDefinitions
                         ['title' => 'Is this an official Meta product?', 'bodytext' => '<p>No. Meta publishes Astryx under the MIT licence, and this extension builds on it. Meta is not involved and does not endorse it. Only the design tokens and the component documentation are used.</p>'],
                         ['title' => 'Does it run React in the frontend?', 'bodytext' => '<p>No. Astryx itself uses React and StyleX. This extension uses Fluid and CSS: the same look with a different runtime. One small script handles the few behaviours that need JavaScript.</p>'],
                         ['title' => 'Can I use it next to Desiderio?', 'bodytext' => '<p>Yes. Both run in the same TYPO3, and each site chooses its theme. The element picker on each site shows only that theme\'s elements.</p>'],
-                        ['title' => 'Does every theme meet WCAG 2.2 AA?', 'bodytext' => '<p>Yes. On every build, a script checks all 1,600 colour pairs in 25 themes, in light and dark mode. The build fails if one pair misses the threshold.</p><p>Some original Astryx colours fall short, for example secondary text in a few themes. A generated file darkens only the failing colour, by the smallest step that reaches 4.5:1, so each colour keeps its hue.</p>'],
+                        ['title' => 'Does every theme meet WCAG 2.2 AA?', 'bodytext' => '<p>Yes. On every build, a script checks all 9,256 colour pairs in 25 themes, in light and dark mode: the token pairs and every badge, button and toast that paints text on a colour of its own. The build fails if one pair misses the threshold.</p><p>Some original Astryx colours fall short, for example secondary text in a few themes. A generated file darkens only the failing colour, by the smallest step that reaches 4.5:1, so each colour keeps its hue.</p>'],
                         ['title' => 'What happens when Astryx changes?', 'bodytext' => '<p>The design tokens are stored with the upstream commit they came from. One command regenerates them, and nothing changes until you run it.</p>'],
                         self::invoiceQuestion(),
                     ],
@@ -608,7 +608,7 @@ final class AstryxSiteDefinitions
                 'header' => 'How this theme is built',
                 'bodytext' => '<p>The theme works without a mouse and without seeing the layout. Every page has one h1 that names the page. Each content element starts its section with an h2, so the headings read like a table of contents.</p>'
                     . '<p>Focus is always visible. The focus ring uses the theme\'s accent colour token, so it stays visible in all 25 themes and in both colour schemes.</p>'
-                    . '<p>Contrast is measured, not assumed. A script checks all 1,600 colour pairs in the stylesheets: 25 themes in light and dark mode. The thresholds are those of WCAG 2.2 AA: 4.5:1 for body text, and 3:1 for borders, focus rings and meaningful graphics. The build fails if a single pair misses. Where original Astryx colours fall short, a generated file adjusts only the failing colour, and only as far as the threshold.</p>'
+                    . '<p>Contrast is measured, not assumed. A script checks all 9,256 colour pairs in the stylesheets: 25 themes in light and dark mode. The thresholds are those of WCAG 2.2 AA: 4.5:1 for body text, and 3:1 for borders, focus rings and meaningful graphics. The build fails if a single pair misses. Where original Astryx colours fall short, a generated file adjusts only the failing colour, and only as far as the threshold.</p>'
                     . '<p>Colour is never the only signal. The current navigation item also has a heavier font weight, and a status also has a text label.</p>'
                     . '<p>Animation follows your system setting. Everything that moves is wrapped in a reduced-motion query. If you ask your system for less motion, you get a still page, not a slower one.</p>'
                     . '<p>Menus use native disclosure elements, dialogs use the native dialog element, and the colour scheme switch is a real button. So keyboard behaviour comes from the browser and is not rebuilt in scripts.</p>',

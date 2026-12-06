@@ -81,7 +81,7 @@ and the order is the dependency order:
     than described by hand.
 
 `audit:contrast`
-    :file:`Build/Scripts/audit-contrast.mjs`. Measures 1,500 colour pairs and
+    :file:`Build/Scripts/audit-contrast.mjs`. Measures 9,256 colour pairs and
     exits non-zero on any AA failure. `--all` also lists the passes.
 
 The compiled CSS under :file:`Resources/Public/Css/` is generated output and is
