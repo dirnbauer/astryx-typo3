@@ -18,6 +18,7 @@ final class AstryxSiteDefinitions
 {
     public const ROOT_TITLE = 'Astryx';
     public const ROOT_SLUG = '/';
+    public const ROOT_DESCRIPTION = 'Meta\'s Astryx design system for TYPO3 v14: 250 server-rendered content elements and 25 themes in light and dark mode, without React on the page.';
 
     /** Backend layouts, mirroring the tsconfig identifiers. */
     public const LAYOUT_STARTPAGE = 'pagets__AstryxStartpage';
@@ -385,13 +386,15 @@ final class AstryxSiteDefinitions
                     'columns' => '3',
                     'tone' => 'body',
                     'width' => 'lg',
+                    // Every card links somewhere real: a card without a link got the demo
+                    // value https://example.com/desiderio/link_N from the fixture resolver.
                     'items' => [
-                        ['title' => 'Original tokens, not a copy', 'text' => 'Colours, spacing, radii and type come from the Astryx compiler. The upstream commit is recorded in the repository.'],
-                        ['title' => 'One switch for the whole site', 'text' => 'Elements use only tokens, and an audit stops the build on any fixed colour. So one theme change reaches all 250 elements.'],
-                        ['title' => 'Light and dark from one palette', 'text' => 'Every colour is a light and dark pair. Colour scheme and theme switch independently.'],
-                        ['title' => 'Measured accessibility', 'text' => 'The build checks 1,600 colour pairs across 25 themes against WCAG 2.2 AA. It stops if one pair fails.'],
-                        ['title' => 'Editors keep the page module', 'text' => 'Every element has a backend preview, keyword search and a live preview in the element picker.'],
-                        ['title' => 'No third-party requests', 'text' => 'Fonts are served from your own domain. Your visitors\' browsers contact no one else.'],
+                        ['link' => 'https://github.com/meta/astryx', 'title' => 'Original tokens, not a copy', 'text' => 'Colours, spacing, radii and type come from the Astryx compiler. The upstream commit is recorded in the repository.'],
+                        ['link' => 't3://page?uid=__THEMES__', 'title' => 'One switch for the whole site', 'text' => 'Elements use only tokens, and an audit stops the build on any fixed colour. So one theme change reaches all 250 elements.'],
+                        ['link' => 't3://page?uid=__THEMES__', 'title' => 'Light and dark from one palette', 'text' => 'Every colour is a light and dark pair. Colour scheme and theme switch independently.'],
+                        ['link' => 't3://page?uid=__THEMES__', 'title' => 'Measured accessibility', 'text' => 'The build checks 1,600 colour pairs across 25 themes against WCAG 2.2 AA. It stops if one pair fails.'],
+                        ['link' => 't3://page?uid=__HUB__', 'title' => 'Editors keep the page module', 'text' => 'Every element has a backend preview, keyword search and a live preview in the element picker.'],
+                        ['link' => 't3://page?uid=__HUB__', 'title' => 'No third-party requests', 'text' => 'Fonts are served from your own domain. Your visitors\' browsers contact no one else.'],
                     ],
                 ],
             ],
@@ -405,9 +408,9 @@ final class AstryxSiteDefinitions
                     'tone' => 'surface',
                     'width' => 'lg',
                     'steps' => [
-                        ['title' => 'Install the extension', 'text' => 'Require webconsulting/astryx-typo3. It works next to Desiderio, so each site can use either.'],
-                        ['title' => 'Add two site sets', 'text' => 'Add the base set and the content element set. The wizard then shows only the Astryx elements.'],
-                        ['title' => 'Pick a theme', 'text' => 'Set the theme for the site, and override it on any page below. No rebuild is needed.'],
+                        ['link' => 't3://page?uid=__HUB__', 'title' => 'Install the extension', 'text' => 'Require webconsulting/astryx-typo3. It works next to Desiderio, so each site can use either.'],
+                        ['link' => 't3://page?uid=__HUB__', 'title' => 'Add two site sets', 'text' => 'Add the base set and the content element set. The wizard then shows only the Astryx elements.'],
+                        ['link' => 't3://page?uid=__THEMES__', 'title' => 'Pick a theme', 'text' => 'Set the theme for the site, and override it on any page below. No rebuild is needed.'],
                     ],
                 ],
             ],

@@ -103,6 +103,10 @@
   line-height: var(--text-heading-4-leading);
   color: var(--color-text-primary);
   margin: 0;
+  /* A long German compound ("Seitenverhältnis") in a wide script font ran out
+     of a card in a 390px phone grid: hyphenate it, break it as a last resort. */
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .astryx-card-body {
