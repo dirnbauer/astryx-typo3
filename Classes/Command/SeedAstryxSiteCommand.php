@@ -144,7 +144,7 @@ final class SeedAstryxSiteCommand extends Command
             'backend_layout' => AstryxSiteDefinitions::LAYOUT_STARTPAGE,
             'backend_layout_next_level' => AstryxSiteDefinitions::LAYOUT_CONTENTPAGE,
             'abstract' => 'The Astryx design system, server-rendered for TYPO3.',
-            // The home page's meta description (it had none; QA crawl of 2026-12-05).
+            // The home page's meta description (it had none; found by a crawl of the lab's sites on 2026-12-05).
             'description' => AstryxSiteDefinitions::ROOT_DESCRIPTION,
         ];
         $existingRootUid = $this->findRootPageUid($parentPid, AstryxSiteDefinitions::ROOT_TITLE);

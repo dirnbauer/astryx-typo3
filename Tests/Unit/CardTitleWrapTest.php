@@ -7,7 +7,7 @@ namespace Webconsulting\AstryxTypo3\Tests\Unit;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Card titles wrap inside the card: the QA crawl of 2026-12-05 found
+ * Card titles wrap inside the card: a crawl of the lab's sites on 2026-12-05 found
  * "Seitenverhältnis" running out of a 153px card on a phone in the script-font
  * themes (matcha, y2k). Checked in the partial and in the built stylesheet.
  */
