@@ -20,7 +20,7 @@
   gap: var(--spacing-2);
   padding-block: var(--spacing-2);
   padding-inline: var(--spacing-3);
-  height: var(--size-element-md);
+  min-height: var(--size-element-md);
   border-width: 0;
   border-style: none;
   border-radius: var(--_button-radius, var(--radius-element));
@@ -28,7 +28,11 @@
   font-size: var(--text-label-size);
   line-height: var(--text-label-leading);
   font-weight: var(--font-weight-medium);
-  white-space: nowrap;
+  /* A translated label may need two lines inside a card or toolbar. */
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition-property: background-image, background-color, color, opacity, transform;
@@ -50,9 +54,9 @@
   }
 }
 
-.astryx-button[data-size="sm"] { height: var(--size-element-sm); }
-.astryx-button[data-size="md"] { height: var(--size-element-md); }
-.astryx-button[data-size="lg"] { height: var(--size-element-lg); padding-inline: var(--spacing-4); }
+.astryx-button[data-size="sm"] { min-height: var(--size-element-sm); }
+.astryx-button[data-size="md"] { min-height: var(--size-element-md); }
+.astryx-button[data-size="lg"] { min-height: var(--size-element-lg); padding-inline: var(--spacing-4); }
 
 .astryx-button[data-width="full"] {
   width: 100%;

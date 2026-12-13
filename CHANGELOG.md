@@ -2,6 +2,10 @@
 
 All notable changes to `webconsulting/astryx-typo3` are documented here.
 
+## [2.7.2] — 2026-12-13
+
+- Buttons grow to fit translated labels in narrow cards and toolbars. Long headings wrap inside flex layouts, and wide funding logos shrink to fit their column. A browser test covers all three cases at 320 px.
+
 ## [2.7.1] — 2026-12-05
 
 - Pagination dots keep a 24 × 24 px target. A site's unlayered `* { box-sizing: border-box }` reset beat the layered `content-box`, and a dot left inline inside its `<li>` ignored its size, so the hero slideshow's dots were 16 px (axe `target-size`). The dot is a 24 px block with the mark drawn by its padding; the small dot uses the same target. The `ul` of PaginationDots drops its list markers: the six small discs visitors saw on the hero slideshow were those markers, not the dots. The current dot grows by drawing a 12 px mark in its own box instead of `transform: scale(1.5)`, which covered a third of the next dot's target. One-letter segments of a small segmented control (the directory letter bar) are at least 24 px wide.

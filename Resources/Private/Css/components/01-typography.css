@@ -370,7 +370,7 @@
    such a word: a line that fits is left exactly as it was. */
 .astryx-heading,
 .astryx-text[data-type^="display"] {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* Text written as an <address> is still body text, not the browser's italic. */

@@ -27,6 +27,10 @@
   gap: var(--spacing-6);
 }
 
+.g-footer-funding-note__logos > li {
+  min-inline-size: 0;
+}
+
 .g-footer-funding-note__link {
   display: block;
 }

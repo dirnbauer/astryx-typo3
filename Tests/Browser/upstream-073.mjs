@@ -66,6 +66,25 @@ try {
   assert.equal(await page.locator('#row-two').isChecked(), false);
   assert.equal(await page.locator('#unrelated').isChecked(), true);
   assert.equal(await page.locator('#row-one').evaluate(element => element === document.activeElement), true);
+  // German labels can be wider than a pricing card, even when they fit the viewport.
+  await page.setViewportSize({width: 320, height: 720});
+  await page.addStyleTag({path: fileURLToPath(new URL('../../ContentBlocks/ContentElements/footer-funding-note/assets/frontend.css', import.meta.url))});
+  await page.locator('main').evaluate(main => {
+    main.style.cssText = 'display:flex;flex-direction:column;align-items:start;width:200px';
+    main.innerHTML = `
+      <h2 class="astryx-heading" lang="de">Abrechnungszeiträume</h2>
+      <a class="astryx-button" lang="de" href="#">Die Erklärung zur Barrierefreiheit lesen</a>
+      <ul class="g-footer-funding-note__logos" style="width:100%">
+        <li><span class="astryx-logo" data-size="xl"><svg width="480" height="48" viewBox="0 0 480 48"></svg></span></li>
+      </ul>`;
+  });
+  const overflowing = await page.locator('main *').evaluateAll(nodes => {
+    const right = document.querySelector('main').getBoundingClientRect().right;
+    return nodes.filter(el => el.getBoundingClientRect().right > right + 1
+      || el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
+      .map(el => el.tagName);
+  });
+  assert.deepEqual(overflowing, [], 'Long headings, action labels and wide logos stay inside narrow columns');
   assert.deepEqual(errors, []);
   console.log('PASS: elapsed timer, idempotent initialisation, native drawer dismissal/focus, WCAG AA checks, scoped selection and clear action.');
 } finally {
