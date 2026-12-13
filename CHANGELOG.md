@@ -4,6 +4,7 @@ All notable changes to `webconsulting/astryx-typo3` are documented here.
 
 ## [2.7.2] — 2026-12-13
 
+- Shorten labels in the example content and explain the scope of automated colour contrast checks. Existing link targets are unchanged.
 - Expose labelled search facets as named groups to assistive technology. Unlabelled cards keep their existing semantics.
 - Buttons grow to fit translated labels in narrow cards and toolbars. Long headings wrap inside flex layouts, and wide funding logos shrink to fit their column. A browser test covers all three cases at 320 px.
 

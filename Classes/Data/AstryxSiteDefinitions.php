@@ -428,7 +428,7 @@ final class AstryxSiteDefinitions
                         ['title' => 'Is this an official Meta product?', 'bodytext' => '<p>No. Meta publishes Astryx under the MIT licence, and this extension builds on it. Meta is not involved and does not endorse it. Only the design tokens and the component documentation are used.</p>'],
                         ['title' => 'Does it run React in the frontend?', 'bodytext' => '<p>No. Astryx itself uses React and StyleX. This extension uses Fluid and CSS: the same look with a different runtime. One small script handles the few behaviours that need JavaScript.</p>'],
                         ['title' => 'Can I use it next to Desiderio?', 'bodytext' => '<p>Yes. Both run in the same TYPO3, and each site chooses its theme. The element picker on each site shows only that theme\'s elements.</p>'],
-                        ['title' => 'Does every theme meet WCAG 2.2 AA?', 'bodytext' => '<p>Yes. On every build, a script checks all 9,256 colour pairs in 25 themes, in light and dark mode: the token pairs and every badge, button and toast that paints text on a colour of its own. The build fails if one pair misses the threshold.</p><p>Some original Astryx colours fall short, for example secondary text in a few themes. A generated file darkens only the failing colour, by the smallest step that reaches 4.5:1, so each colour keeps its hue.</p>'],
+                        ['title' => 'How do you check text contrast?', 'bodytext' => '<p>Each build checks 9,256 colour pairs across 25 themes in light and dark mode. The test covers design tokens and text on badges, buttons and notifications. A single failure stops the build.</p><p>Some original colours need adjusting, including secondary text in several themes. The generator keeps the hue and adjusts the colour until text contrast reaches 4.5:1. These checks cover colour contrast alone.</p>'],
                         ['title' => 'What happens when Astryx changes?', 'bodytext' => '<p>The design tokens are stored with the upstream commit they came from. One command regenerates them, and nothing changes until you run it.</p>'],
                         self::invoiceQuestion(),
                     ],
@@ -518,7 +518,7 @@ final class AstryxSiteDefinitions
         return [
             'ctype' => 'astryx_typo3_pricinglicencetiers',
             'fixture' => [
-                'eyebrow' => 'Free software, paid time',
+                'eyebrow' => 'Paid services',
                 'header' => 'Care, support hours and sponsored features',
                 'lead' => ShowcasePricing::modelSentence() . ' Astryx follows the same model: every release is free, and you pay only when you want our time.',
                 'note' => sprintf('Prices exclude VAT. %s sends every invoice.', ShowcasePricing::SELLER_NAME),
