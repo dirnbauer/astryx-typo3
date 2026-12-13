@@ -70,8 +70,9 @@
         </li>
     </f:case>
     <f:defaultCase>
+        <f:variable name="groupRole" value="{f:if(condition: ariaLabelledby, then: 'group', else: '')}" />
         <div
-            class="astryx-card {affordance} {class}"{g:attribute(name: 'aria-labelledby', value: ariaLabelledby)}
+            class="astryx-card {affordance} {class}"{g:attribute(name: 'role', value: groupRole)}{g:attribute(name: 'aria-labelledby', value: ariaLabelledby)}
             data-variant="{variant}"
             data-density="{density}"
             data-media="{media}"{g:attribute(name: 'data-align', value: align)}{g:attribute(name: 'data-featured', value: featured)}>
