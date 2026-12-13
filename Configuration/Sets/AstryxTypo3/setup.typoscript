@@ -44,11 +44,10 @@ page.bodyTagCObject {
 # :root's `color-scheme: light dark` follows the operating system. That is what
 # every light-dark() token in the theme resolves against.
 #
-# Kept inline and minimal for the timing; the toggle button lives in astryx.js.
+# Load before first paint without requiring permission for inline scripts.
 page.headerData.2610 = TEXT
-page.headerData.2610.value (
-<script>(function(){try{var v=localStorage.getItem('g-scheme');var s=(v==='dark'||v==='light'||v==='system')?v:'{$astryx.theme.colorScheme}';if(s==='dark'||s==='light'){document.documentElement.classList.add(s);}}catch(e){}})();</script>
-)
+page.headerData.2610.data = asset:EXT:astryx_typo3/Resources/Public/Js/scheme-boot.js
+page.headerData.2610.wrap = <script data-scheme="{$astryx.theme.colorScheme}" src="|"></script>
 
 # ------------------------------------------------------------ template paths
 # Higher index wins in a PAGEVIEW path stack. Desiderio's paths stay below as a
