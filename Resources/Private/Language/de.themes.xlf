@@ -112,13 +112,13 @@
     <unit id="theme.gothic.character">
       <segment state="final">
         <source>Near-white text on near-black, and the only theme that stays dark in light mode too.</source>
-        <target>Fast weißer Text auf fast schwarzem Grund. Das einzige Theme, das auch im hellen Modus dunkel bleibt.</target>
+        <target>Fast weißer Text auf fast schwarzem Grund. Das einzige Theme, das auch im Light Mode dunkel bleibt.</target>
       </segment>
     </unit>
     <unit id="theme.gothic.use">
       <segment state="final">
         <source>Developer tools, music and products used mostly at night.</source>
-        <target>Entwicklerwerkzeuge, Musik und Produkte, die überwiegend nachts genutzt werden.</target>
+        <target>Developer Tools, Musik und Produkte, die überwiegend nachts genutzt werden.</target>
       </segment>
     </unit>
     <unit id="theme.y2k.character">
@@ -154,7 +154,7 @@
     <unit id="theme.ember.use">
       <segment state="final">
         <source>Campaign pages with one clear call to action.</source>
-        <target>Kampagnenseiten mit einer klaren Handlungsaufforderung.</target>
+        <target>Kampagnenseiten mit einem klaren CTA.</target>
       </segment>
     </unit>
     <unit id="theme.linen.character">
@@ -340,13 +340,13 @@
     <unit id="theme.midnight.character">
       <segment state="final">
         <source>Indigo on a pale blue-grey page, adapted from Tokyo Night (MIT). It was designed dark first, so its dark mode looks deliberate.</source>
-        <target>Indigo auf hellem Blaugrau, angelehnt an Tokyo Night (MIT). Zuerst für die dunkle Darstellung entworfen, wirkt der dunkle Modus besonders stimmig.</target>
+        <target>Indigo auf hellem Blaugrau, angelehnt an Tokyo Night (MIT). Zuerst dunkel entworfen – dadurch wirkt der Dark Mode besonders stimmig.</target>
       </segment>
     </unit>
     <unit id="theme.midnight.use">
       <segment state="final">
         <source>Developer tools and dark-first products.</source>
-        <target>Entwicklerwerkzeuge und Produkte mit Schwerpunkt auf dem dunklen Modus.</target>
+        <target>Developer Tools und Produkte mit Fokus auf dem Dark Mode.</target>
       </segment>
     </unit>
     <unit id="scheme.follows">
@@ -411,7 +411,7 @@
     </unit>
     <unit id="webconsulting.lead">
       <segment state="final">
-        <source>Ours, not Meta's. Each is expanded into exactly the structure Astryx's own generator emits and carries the same token names, so no component can tell the difference — and each passes the same WCAG 2.2 AA audit as the ones above. What they are not is Astryx's work, which is why they are on their own shelf. Five of them adapt palettes published by other open-source projects under the MIT licence — Nord, Catppuccin, Solarized, Gruvbox and Tokyo Night — and say so on their card.</source>
+        <source>Ours, not Meta's. Each expands into the exact structure Astryx's generator emits and uses the same token names, so components cannot tell the difference. Each also passes the same WCAG 2.2 AA audit as the themes above. What they are not is Astryx's work, which is why they are on their own shelf. Five adapt open-source palettes under the MIT licence: Nord, Catppuccin, Solarized, Gruvbox and Tokyo Night. Each card states its source.</source>
         <target>Diese Themes stammen von uns. Jedes verwendet genau die Struktur des Astryx-Generators und dieselben Token-Namen. Dadurch funktionieren alle Komponenten unverändert, und jedes Theme besteht dieselbe Prüfung nach WCAG 2.2 AA wie die Themes oben. Da sie eigenständige Arbeiten von webconsulting sind, zeigen wir sie in einer eigenen Gruppe. Fünf davon greifen Farbpaletten anderer Open-Source-Projekte unter MIT-Lizenz auf: Nord, Catppuccin, Solarized, Gruvbox und Tokyo Night. Die Herkunft steht auf der jeweiligen Karte.</target>
       </segment>
     </unit>
@@ -424,7 +424,7 @@
     <unit id="comparison.lead">
       <segment state="final">
         <source>Type, corner radius, base size and how each theme treats dark mode. Colour is only part of what a theme decides.</source>
-        <target>Schriftarten, Eckenradius, Grundschriftgröße und das Verhalten im dunklen Modus. Ein Theme legt mehr fest als nur die Farben.</target>
+        <target>Schriftarten, Eckenradius, Grundschriftgröße und das Verhalten im Dark Mode. Ein Theme legt mehr fest als nur die Farben.</target>
       </segment>
     </unit>
     <unit id="comparison.scrollLabel">
@@ -436,7 +436,7 @@
     <unit id="comparison.caption">
       <segment state="final">
         <source>Comparison of all %d themes by heading font, body font, monospace font, corner radius, base text size and dark-mode behaviour.</source>
-        <target>Vergleich aller %d Themes nach Überschriften-, Fließtext- und Monospace-Schrift, Eckenradius, Grundschriftgröße und Verhalten im dunklen Modus.</target>
+        <target>Vergleich aller %d Themes nach Überschriften-, Fließtext- und Monospace-Schrift, Eckenradius, Grundschriftgröße und Verhalten im Dark Mode.</target>
       </segment>
     </unit>
     <unit id="facts.theme">
@@ -466,7 +466,7 @@
     <unit id="facts.darkMode">
       <segment state="final">
         <source>Dark mode</source>
-        <target>Dunkler Modus</target>
+        <target>Dark Mode</target>
       </segment>
     </unit>
     <unit id="configuration.site">
