@@ -50,10 +50,6 @@
                     </a>
                 </a:molecule.itemLabel>
 
-                <f:if condition="{document.url}">
-                    <p class="g-search__result-url">{document.url}</p>
-                </f:if>
-
                 <f:if condition="{document.content}">
                     <a:molecule.itemDescription class="g-search__result-snippet">
                         <d:searchSnippet text="{document.content}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="220" highlightClass="g-search__mark"/>

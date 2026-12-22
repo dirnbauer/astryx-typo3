@@ -2,6 +2,12 @@
 
 All notable changes to `webconsulting/astryx-typo3` are documented here.
 
+## [Unreleased]
+
+## [2.7.3] — 2026-12-22
+
+- Solr results show a linked title and snippet without a separate URL line.
+
 ## [2.7.2] — 2026-12-13
 
 - Shorten labels in the example content and explain the scope of automated colour contrast checks. Existing link targets are unchanged.

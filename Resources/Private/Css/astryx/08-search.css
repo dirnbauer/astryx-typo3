@@ -244,19 +244,6 @@
   }
 }
 
-/* The address, in the theme's mono face and clipped rather than wrapped: a long
-   URL that wraps to three lines buries the snippet under it. */
-.g-search__result-url {
-  margin: var(--spacing-1) 0 0;
-  font-family: var(--font-family-code);
-  font-size: var(--text-supporting-size);
-  line-height: var(--text-supporting-leading);
-  color: var(--color-text-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .g-search__result-snippet {
   margin-block-start: var(--spacing-2);
   max-inline-size: 70ch;
