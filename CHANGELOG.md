@@ -4,6 +4,12 @@ All notable changes to `webconsulting/astryx-typo3` are documented here.
 
 ## [Unreleased]
 
+## [2.7.4] — 2026-12-23
+
+### Changed
+
+- Clarify German labels for themes and content blocks, shorten English introductions and keep generated footer and theme labels in sync.
+
 ## [2.7.3] — 2026-12-22
 
 - Solr results show a linked title and snippet without a separate URL line.
