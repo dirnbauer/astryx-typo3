@@ -178,7 +178,7 @@ const html = `<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xm
         <a:atom.eyebrow>${translate('webconsulting.eyebrow', 'From webconsulting')}</a:atom.eyebrow>
         <a:atom.heading level="2">${translate('webconsulting.heading', '%d more, built on the same contract', [ourRows.length])}</a:atom.heading>
         <a:atom.text type="body" class="g-themes__lead">
-            ${translate('webconsulting.lead', "Ours, not Meta's. Each is expanded into exactly the structure Astryx's own generator emits and carries the same token names, so no component can tell the difference — and each passes the same WCAG 2.2 AA audit as the ones above. What they are not is Astryx's work, which is why they are on their own shelf. Five of them adapt palettes published by other open-source projects under the MIT licence — Nord, Catppuccin, Solarized, Gruvbox and Tokyo Night — and say so on their card.")}
+            ${translate('webconsulting.lead', "Ours, not Meta's. Each expands into the exact structure Astryx's generator emits and uses the same token names, so components cannot tell the difference. Each also passes the same WCAG 2.2 AA audit as the themes above. What they are not is Astryx's work, which is why they are on their own shelf. Five adapt open-source palettes under the MIT licence: Nord, Catppuccin, Solarized, Gruvbox and Tokyo Night. Each card states its source.")}
         </a:atom.text>
 
         <div class="g-themes__grid">${ourCards}
