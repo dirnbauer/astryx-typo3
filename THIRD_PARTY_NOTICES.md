@@ -7,7 +7,7 @@ licence. Each notice travels with the package.
 | Item | Upstream | Version | Licence | Where |
 |---|---|---|---|---|
 | [Astryx design tokens and component inventory](#astryx) | [meta/astryx](https://github.com/meta/astryx) | v0.7.4 `704757f` | MIT | `Build/astryx/`, and the CSS built from it in `Resources/Private/Css/astryx/`, `Resources/Public/Css/` |
-| [Webfonts](#fonts) (ten families) | Fontsource packages, see below | 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/` |
+| [Webfonts](#fonts) (ten families) | Fontsource packages, see below | 5.3.1, Fraunces 5.3.2 | OFL-1.1 | `Resources/Public/Css/files/` |
 
 ## Generated material
 
@@ -97,16 +97,16 @@ script.
 
 | Family | Package | Licence | Files |
 |---|---|---|---|
-| Albert Sans | [`@fontsource/albert-sans`](https://www.npmjs.com/package/@fontsource/albert-sans) 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/albert-sans-*.woff2` |
-| DM Sans | [`@fontsource-variable/dm-sans`](https://www.npmjs.com/package/@fontsource-variable/dm-sans) 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/dm-sans-*.woff2` |
-| Figtree | [`@fontsource-variable/figtree`](https://www.npmjs.com/package/@fontsource-variable/figtree) 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/figtree-*.woff2` |
-| Fraunces | [`@fontsource-variable/fraunces`](https://www.npmjs.com/package/@fontsource-variable/fraunces) 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/fraunces-*.woff2` |
-| Fustat | [`@fontsource/fustat`](https://www.npmjs.com/package/@fontsource/fustat) 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/fustat-*.woff2` |
-| JetBrains Mono | [`@fontsource-variable/jetbrains-mono`](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono) 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/jetbrains-mono-*.woff2` |
-| Montserrat | [`@fontsource-variable/montserrat`](https://www.npmjs.com/package/@fontsource-variable/montserrat) 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/montserrat-*.woff2` |
-| Outfit | [`@fontsource-variable/outfit`](https://www.npmjs.com/package/@fontsource-variable/outfit) 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/outfit-*.woff2` |
-| Playwrite US Trad | [`@fontsource/playwrite-us-trad`](https://www.npmjs.com/package/@fontsource/playwrite-us-trad) 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/playwrite-us-trad-*.woff2` |
-| Poppins | [`@fontsource/poppins`](https://www.npmjs.com/package/@fontsource/poppins) 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/poppins-*.woff2` |
+| Albert Sans | [`@fontsource/albert-sans`](https://www.npmjs.com/package/@fontsource/albert-sans) 5.3.1 | OFL-1.1 | `Resources/Public/Css/files/albert-sans-*.woff2` |
+| DM Sans | [`@fontsource-variable/dm-sans`](https://www.npmjs.com/package/@fontsource-variable/dm-sans) 5.3.1 | OFL-1.1 | `Resources/Public/Css/files/dm-sans-*.woff2` |
+| Figtree | [`@fontsource-variable/figtree`](https://www.npmjs.com/package/@fontsource-variable/figtree) 5.3.1 | OFL-1.1 | `Resources/Public/Css/files/figtree-*.woff2` |
+| Fraunces | [`@fontsource-variable/fraunces`](https://www.npmjs.com/package/@fontsource-variable/fraunces) 5.3.2 | OFL-1.1 | `Resources/Public/Css/files/fraunces-*.woff2` |
+| Fustat | [`@fontsource/fustat`](https://www.npmjs.com/package/@fontsource/fustat) 5.3.1 | OFL-1.1 | `Resources/Public/Css/files/fustat-*.woff2` |
+| JetBrains Mono | [`@fontsource-variable/jetbrains-mono`](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono) 5.3.1 | OFL-1.1 | `Resources/Public/Css/files/jetbrains-mono-*.woff2` |
+| Montserrat | [`@fontsource-variable/montserrat`](https://www.npmjs.com/package/@fontsource-variable/montserrat) 5.3.1 | OFL-1.1 | `Resources/Public/Css/files/montserrat-*.woff2` |
+| Outfit | [`@fontsource-variable/outfit`](https://www.npmjs.com/package/@fontsource-variable/outfit) 5.3.1 | OFL-1.1 | `Resources/Public/Css/files/outfit-*.woff2` |
+| Playwrite US Trad | [`@fontsource/playwrite-us-trad`](https://www.npmjs.com/package/@fontsource/playwrite-us-trad) 5.3.1 | OFL-1.1 | `Resources/Public/Css/files/playwrite-us-trad-*.woff2` |
+| Poppins | [`@fontsource/poppins`](https://www.npmjs.com/package/@fontsource/poppins) 5.3.1 | OFL-1.1 | `Resources/Public/Css/files/poppins-*.woff2` |
 
 ### Copyright statements
 
