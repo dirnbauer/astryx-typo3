@@ -46,7 +46,12 @@ jobs:
             composer-files-${{ runner.os }}-
 
       - name: Install dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: |
+          for attempt in 1 2 3; do
+            composer install --no-interaction --no-progress --prefer-dist && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: Lint PHP sources
         run: composer lint
@@ -56,6 +61,7 @@ jobs:
 
   cgl:
     name: Coding standards
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -78,13 +84,19 @@ jobs:
             composer-files-${{ runner.os }}-
 
       - name: Install dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: |
+          for attempt in 1 2 3; do
+            composer install --no-interaction --no-progress --prefer-dist && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: Check coding standards
         run: composer cgl:check
 
   phpstan:
     name: Static analysis
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -107,13 +119,19 @@ jobs:
             composer-files-${{ runner.os }}-
 
       - name: Install dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: |
+          for attempt in 1 2 3; do
+            composer install --no-interaction --no-progress --prefer-dist && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: Run PHPStan
         run: composer phpstan
 
   unit:
     name: Unit tests (PHP ${{ matrix.php }})
+    needs: lint
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -140,13 +158,19 @@ jobs:
             composer-files-${{ runner.os }}-
 
       - name: Install dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: |
+          for attempt in 1 2 3; do
+            composer install --no-interaction --no-progress --prefer-dist && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: Run unit tests
         run: composer test:unit
 
   functional:
     name: Functional tests (PHP ${{ matrix.php }}, MariaDB 10.11)
+    needs: lint
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -196,13 +220,19 @@ jobs:
             composer-files-${{ runner.os }}-
 
       - name: Install dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: |
+          for attempt in 1 2 3; do
+            composer install --no-interaction --no-progress --prefer-dist && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: Run functional tests
         run: composer test:functional
 
   catalog:
     name: Generated catalog is current
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -225,7 +255,12 @@ jobs:
             composer-files-${{ runner.os }}-
 
       - name: Install dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: |
+          for attempt in 1 2 3; do
+            composer install --no-interaction --no-progress --prefer-dist && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: Verify the derived catalog matches the element matrix
         run: php Build/Scripts/scaffold-content-elements.php --check
