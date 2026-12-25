@@ -38,14 +38,64 @@ use TYPO3\CMS\Core\Database\Schema\SchemaMigrator;
 use TYPO3\CMS\Core\Database\Schema\SqlReader;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-require '/var/www/html/vendor/autoload.php';
+$extensionRoot = realpath(dirname(__DIR__, 2));
+if ($extensionRoot === false) {
+    fwrite(STDERR, "Could not resolve extension root directory.\n");
+    exit(1);
+}
+
+$autoloadCandidates = [];
+if (basename(dirname(__DIR__, 3)) === 'packages') {
+    $autoloadCandidates[] = dirname(__DIR__, 4) . '/vendor/autoload.php';
+}
+if (basename(dirname(__DIR__, 4)) === 'vendor') {
+    $autoloadCandidates[] = dirname(__DIR__, 5) . '/vendor/autoload.php';
+}
+if (($cwd = getcwd()) !== false) {
+    $autoloadCandidates[] = $cwd . '/vendor/autoload.php';
+}
+
+$autoloadPath = null;
+foreach (array_values(array_unique($autoloadCandidates)) as $candidate) {
+    if (is_file($candidate)) {
+        $autoloadPath = $candidate;
+        break;
+    }
+}
+
+if ($autoloadPath === null) {
+    fwrite(STDERR, "Could not locate owning Composer project vendor/autoload.php.\n");
+    exit(1);
+}
+
+$classLoader = require $autoloadPath;
+if (!$classLoader instanceof \Composer\Autoload\ClassLoader) {
+    fwrite(STDERR, "Composer autoloader did not return a ClassLoader instance.\n");
+    exit(1);
+}
+
+$installedPath = \Composer\InstalledVersions::isInstalled('webconsulting/astryx-typo3')
+    ? \Composer\InstalledVersions::getInstallPath('webconsulting/astryx-typo3')
+    : null;
+if (!is_string($installedPath) || realpath($installedPath) !== $extensionRoot) {
+    fwrite(
+        STDERR,
+        sprintf(
+            "Refusing to run: %s does not own this webconsulting/astryx-typo3 installation (%s).\n",
+            $autoloadPath,
+            $extensionRoot,
+        ),
+    );
+    exit(1);
+}
+
 SystemEnvironmentBuilder::run(0, SystemEnvironmentBuilder::REQUESTTYPE_CLI);
-$container = Bootstrap::init(new \Composer\Autoload\ClassLoader());
+$container = Bootstrap::init($classLoader);
 
 /** Additive only: never "change", which would rewrite existing columns. */
 const SAFE_GROUPS = ['create_table', 'add'];
 
-$apply = in_array('--apply', $argv, true);
+$apply = is_array($_SERVER['argv'] ?? null) && in_array('--apply', $_SERVER['argv'], true);
 
 $sqlReader = $container->get(SqlReader::class);
 $statements = $sqlReader->getCreateTableStatementArray($sqlReader->getTablesDefinitionString());

@@ -21,8 +21,6 @@ use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Webconsulting\AstryxTypo3\Data\AstryxSiteDefinitions;
 use Webconsulting\Desiderio\Library\ElementCatalog;
-use Webconsulting\Desiderio\Seeding\CollectionCleanupService;
-use Webconsulting\Desiderio\Seeding\ContentBlockCollectionMap;
 use Webconsulting\Desiderio\Seeding\ContentElementSeeder;
 use Webconsulting\Desiderio\Seeding\DatabaseSchemaHelper;
 use Webconsulting\Desiderio\Seeding\DesiderioContentCleaner;
@@ -58,8 +56,6 @@ final class SeedAstryxSiteCommand extends Command
     /** Shared collection table of every navigation element's items. */
     private const NAV_ITEM_TABLE = 'astryx_typo3_nav_item';
 
-    private ?DesiderioContentCleaner $contentCleaner = null;
-
     /** @var list<string>|null */
     private ?array $ownCTypes = null;
 
@@ -80,6 +76,7 @@ final class SeedAstryxSiteCommand extends Command
         private readonly LiveWorkspaceQueryHelper $liveWorkspaceQueryHelper,
         private readonly StorageRepository $storageRepository,
         private readonly ElementCatalog $elementCatalog,
+        private readonly DesiderioContentCleaner $contentCleaner,
     ) {
         parent::__construct();
     }
@@ -1063,7 +1060,7 @@ final class SeedAstryxSiteCommand extends Command
      */
     private function cleanSeededContent(int $pageUid, int $now, array $additionalCTypes = []): void
     {
-        $this->getContentCleaner()->softDeleteSeededContent($pageUid, $now, [...$this->ownCTypes(), ...$additionalCTypes]);
+        $this->contentCleaner->softDeleteSeededContent($pageUid, $now, [...$this->ownCTypes(), ...$additionalCTypes]);
     }
 
     /**
@@ -1081,16 +1078,6 @@ final class SeedAstryxSiteCommand extends Command
         }
 
         return $this->ownCTypes;
-    }
-
-    private function getContentCleaner(): DesiderioContentCleaner
-    {
-        return $this->contentCleaner ??= new DesiderioContentCleaner(
-            $this->connectionPool,
-            $this->liveWorkspaceQueryHelper,
-            new CollectionCleanupService($this->connectionPool, $this->databaseSchema, $this->liveWorkspaceQueryHelper),
-            new ContentBlockCollectionMap(),
-        );
     }
 
     /**

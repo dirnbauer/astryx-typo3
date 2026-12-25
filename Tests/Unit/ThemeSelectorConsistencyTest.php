@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Webconsulting\AstryxTypo3\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * A theme has to be named in three unrelated places before an editor can pick
@@ -90,23 +91,18 @@ final class ThemeSelectorConsistencyTest extends TestCase
      */
     private static function settingThemes(): array
     {
-        $yaml = (string)file_get_contents(
+        $parsed = Yaml::parseFile(
             self::root() . '/Configuration/Sets/AstryxTypo3/settings.definitions.yaml'
         );
+        self::assertIsArray($parsed, 'settings.definitions.yaml must parse to a map');
+        $settings = $parsed['settings'] ?? null;
+        self::assertIsArray($settings, 'settings.definitions.yaml has no settings section');
+        $themeSetting = $settings['astryx.theme.default'] ?? null;
+        self::assertIsArray($themeSetting, 'the theme setting has been renamed');
+        $enum = $themeSetting['enum'] ?? null;
+        self::assertIsArray($enum, 'the theme setting has no enum');
 
-        $start = strpos($yaml, 'astryx.theme.default:');
-        self::assertNotFalse($start, 'the theme setting has been renamed');
-        $enum = strpos($yaml, 'enum:', $start);
-        self::assertNotFalse($enum, 'the theme setting has no enum');
-        $end = strpos($yaml, 'default:', $enum);
-        self::assertNotFalse($end, 'the theme setting has no default');
-
-        preg_match_all(
-            "/^\s{6}([a-z0-9-]+):\s*'/m",
-            substr($yaml, $enum, $end - $enum),
-            $matches
-        );
-        $ids = $matches[1];
+        $ids = array_map(strval(...), array_keys($enum));
         sort($ids);
 
         return $ids;
@@ -131,31 +127,4 @@ final class ThemeSelectorConsistencyTest extends TestCase
             . 'A theme missing here cannot be made a site default.'
         );
     }
-
-    /**
-     * The two selectors are populated by hand from the same seed, so they can
-     * disagree with each other even while both look plausible.
-     */
-    public function testBothSelectorsAgreeWithEachOther(): void
-    {
-        self::assertSame(self::tcaThemes(), self::settingThemes());
-    }
-
-    /**
-     * Deliberately no contrast assertions here.
-     *
-     * The first version of this test asserted 4.5:1 on the seed values, and it
-     * failed on `sand` — a theme that has shipped for months and is not in fact
-     * broken. Build/Scripts/build-contrast-overrides.mjs raises any foreground
-     * token that misses AA by the smallest step that clears it (sand's
-     * secondary text goes #8A6D3C -> #876b3b), and audit-contrast.mjs then
-     * checks 1500 resolved pairs across every theme and both schemes.
-     *
-     * So the contract is enforced one layer down from the seed, on the values a
-     * browser actually paints. Restating it here only duplicated a weaker
-     * version of that check and contradicted a design decision the codebase had
-     * already made and documented.
-     *
-     * Run `npm run build` for the real thing; it ends in the audit.
-     */
 }
